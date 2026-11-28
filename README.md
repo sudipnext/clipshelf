@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/sudipnext/clipshelf/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sudipnext/clipshelf"></a>
+  <a href="https://pypi.org/project/clipshelf/"><img alt="PyPI" src="https://img.shields.io/pypi/v/clipshelf"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/sudipnext/clipshelf"></a>
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux%20(X11)-blue">
 </p>
@@ -71,6 +72,16 @@ clipshelf install
 ```
 
 The second command (as your normal user) turns on autostart and the `Super+V` shortcut.
+
+### pipx / pip (any distro)
+
+```bash
+pipx install clipshelf
+clipshelf install
+```
+
+[clipshelf on PyPI](https://pypi.org/project/clipshelf/) uses your system's GTK (`python3-gi`), so there is nothing
+to compile. `clipshelf install` turns on autostart and the `Super+V` shortcut.
 
 ### From source
 
@@ -175,6 +186,7 @@ curl -fsSL https://raw.githubusercontent.com/sudipnext/clipshelf/main/uninstall.
 ```
 
 Installed the `.deb`? Run `clipshelf uninstall` first, then `sudo apt remove clipshelf`.
+Installed with pipx? Run `clipshelf uninstall`, then `pipx uninstall clipshelf`.
 
 ## License
 
