@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard History
+GenericName=Clipboard Manager
+Comment=Browse, search and paste everything you've copied
+Exec=clipshelf show
+Icon=clipshelf
+Terminal=false
+Categories=Utility;
+Keywords=clipboard;copy;paste;history;snippets;clipshelf;
+StartupNotify=false

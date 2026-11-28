@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipshelf"
+dynamic = ["version"]
+description = "Clipboard history for Linux: press Super+V to search, pin and paste anything you've copied."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "sudipnext" }]
+keywords = ["clipboard", "clipboard-manager", "clipboard-history", "linux", "gnome", "gtk", "x11", "snippets"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment",
+    "Topic :: Utilities",
+]
+# PyGObject is deliberately not listed: it needs system GTK libraries, so clipshelf
+# uses the copy your distribution already ships (python3-gi / python3-gobject).
+
+[project.urls]
+Homepage = "https://github.com/sudipnext/clipshelf"
+Issues = "https://github.com/sudipnext/clipshelf/issues"
+Releases = "https://github.com/sudipnext/clipshelf/releases"
+
+[project.scripts]
+clipshelf = "clipshelf:cli"
+
+[tool.setuptools]
+py-modules = ["clipshelf"]
+
+[tool.setuptools.dynamic]
+version = { attr = "clipshelf.__version__" }

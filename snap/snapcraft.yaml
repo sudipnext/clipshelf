@@ -1,0 +1,45 @@
+name: clipshelf
+title: Clipshelf
+summary: Clipboard history for Linux — press Super+V to search, pin and paste
+description: |
+  Clipshelf remembers everything you copy (text, links, code and images) and
+  brings it back with a Windows-style Super+V popup.
+
+  * Search as you type, filter by pinned, text or images
+  * Press Enter to paste straight into the app you were using
+  * Pin favourites and add your own snippets
+  * Colour swatches, code previews and image thumbnails
+  * Follows your dark or light theme
+
+  After installing, run `clipshelf install` once to start it at login and
+  bind the Super+V shortcut. Requires an X11 session.
+adopt-info: clipshelf
+base: core22
+grade: stable
+# Classic confinement: clipshelf watches the system clipboard, sends the paste
+# keystroke to other windows and sets a GNOME keyboard shortcut, none of which
+# a strictly confined snap is allowed to do. It runs on the host's Python + GTK.
+confinement: classic
+license: MIT
+website: https://github.com/sudipnext/clipshelf
+source-code: https://github.com/sudipnext/clipshelf
+issues: https://github.com/sudipnext/clipshelf/issues
+icon: snap/gui/clipshelf.svg
+
+apps:
+  clipshelf:
+    command: bin/clipshelf
+    desktop: share/applications/clipshelf.desktop
+
+parts:
+  clipshelf:
+    plugin: nil
+    source: .
+    override-pull: |
+      craftctl default
+      craftctl set version="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' clipshelf.py)"
+    override-build: |
+      install -Dm755 clipshelf.py "$CRAFT_PART_INSTALL/bin/clipshelf"
+      sed 's|^Icon=clipshelf|Icon=${SNAP}/meta/gui/clipshelf.svg|' packaging/clipshelf.desktop \
+        > clipshelf.desktop
+      install -Dm644 clipshelf.desktop "$CRAFT_PART_INSTALL/share/applications/clipshelf.desktop"
